@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C++ ↔ Python Transpiler</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>C++ ↔ Python Transpiler</h1>
+            <p>Convert source code between C++ and Python</p>
+        </header>
+
+        <div class="direction-toggle">
+            <button id="btn-cpp-to-py" class="dir-btn active">C++ → Python</button>
+            <button id="btn-py-to-cpp" class="dir-btn">Python → C++</button>
+        </div>
+
+        <div class="editor-panels">
+            <div class="panel">
+                <div class="panel-header">
+                    <span id="source-label">C++ Code</span>
+                    <button class="btn-clear" onclick="clearSource()">Clear</button>
+                </div>
+                <textarea id="source-code" placeholder="Paste your code here..."></textarea>
+            </div>
+
+            <div class="panel-actions">
+                <button id="btn-translate" onclick="translateCode()">Translate ▶</button>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <span id="target-label">Python Code</span>
+                    <button class="btn-copy" onclick="copyResult()">Copy</button>
+                </div>
+                <textarea id="target-code" placeholder="Output will appear here..." readonly></textarea>
+            </div>
+        </div>
+
+        <div id="error-message" class="error hidden"></div>
+    </div>
+
+    <div class="examples">
+        <h3>Quick Examples</h3>
+        <div class="example-grid">
+            <button class="example-btn" onclick="loadExample('cpp_hello')">C++ Hello World</button>
+            <button class="example-btn" onclick="loadExample('cpp_loop')">C++ For Loop</button>
+            <button class="example-btn" onclick="loadExample('cpp_class')">C++ Class</button>
+            <button class="example-btn" onclick="loadExample('py_hello')">Python Hello</button>
+            <button class="example-btn" onclick="loadExample('py_loop')">Python Loop</button>
+            <button class="example-btn" onclick="loadExample('py_class')">Python Class</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
